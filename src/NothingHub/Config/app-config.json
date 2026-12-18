@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "app": {
+    "name": "Nothing Hub",
+    "windowTitle": "Nothing Hub — Windows",
+    "version": "1.0.0"
+  },
+  "links": {
+    "repository": "https://github.com/SadBoy17590274/nothing-hub-windows",
+    "releases": "https://github.com/SadBoy17590274/nothing-hub-windows/releases/latest",
+    "issues": "https://github.com/SadBoy17590274/nothing-hub-windows/issues",
+    "bluetoothSettings": "ms-settings:bluetooth"
+  },
+  "theme": {
+    "background": "#070707",
+    "sidebar": "#0B0B0B",
+    "surface": "#111111",
+    "surfaceRaised": "#191919",
+    "surfaceHover": "#222222",
+    "stroke": "#282828",
+    "strokeStrong": "#3B3B3B",
+    "textPrimary": "#F3F1EC",
+    "textSecondary": "#A3A19B",
+    "textTertiary": "#6D6C68",
+    "accent": "#D71921",
+    "accentText": "#FFFFFF",
+    "success": "#9BDD8A",
+    "danger": "#FF6B63",
+    "warning": "#F2C86B"
+  },
+  "behavior": {
+    "windowWidth": 1200,
+    "windowHeight": 840,
+    "minWidth": 1000,
+    "minHeight": 660,
+    "pollIntervalSeconds": 20,
+    "reconnectDelaySeconds": 6,
+    "connectTimeoutSeconds": 8,
+    "minimizeToTrayOnClose": true,
+    "startMinimized": false,
+    "customEqDefaults": [0.0, 0.0, 0.0]
+  },
+  "texts": {
+    "tagline": "Kontrolle. Ohne Umwege.",
+    "demoBadge": "DEMO",
+    "nav": {
+      "overview": "Übersicht",
+      "sound": "Klang & EQ",
+      "device": "Gerät & Info"
+    },
+    "pages": {
+      "overview": {
+        "eyebrow": "ÜBERSICHT",
+        "title": "Dein Sound. Deine Regeln.",
+        "subtitle": "Verbindung, Akku und Geräuschunterdrückung auf einen Blick."
+      },
+      "sound": {
+        "eyebrow": "KLANG",
+        "title": "Forme deinen Klang.",
+        "subtitle": "Bass Enhance, Presets und ein Dreipunkt-Equalizer, direkt auf den Kopfhörern."
+      },
+      "device": {
+        "eyebrow": "GERÄT",
+        "title": "Alles im Blick.",
+        "subtitle": "Doppelverbindung, Latenz und alle Informationen zu deinem Gerät."
+      }
+    },
+    "status": {
+      "idle": "Bereit.",
+      "scanning": "Suche gekoppelte Nothing-Geräte …",
+      "connecting": "Verbinde mit {0} …",
+      "connected": "Verbunden",
+      "waiting": "Kein erreichbares Nothing-Gerät gefunden.",
+      "noPaired": "Kein gekoppeltes Nothing-/CMF-Gerät mit NTAPP-Dienst gefunden.",
+      "notConnected": "Nicht verbunden",
+      "stopped": "Getrennt.",
+      "error": "Verbindung fehlgeschlagen: {0}",
+      "demo": "Demo-Modus – simulierte Daten, keine Bluetooth-Verbindung.",
+      "actionFailed": "Aktion fehlgeschlagen: {0}",
+      "reconnectHint": "Kopfhörer einschalten, in Windows koppeln/verbinden und erneut versuchen.",
+      "unsupported": "Von diesem Gerät nicht unterstützt.",
+      "actionSent": "An Kopfhörer gesendet."
+    },
+    "labels": {
+      "battery": "AKKU",
+      "batteryLive": "LIVE",
+      "batteryLeft": "Links",
+      "batteryRight": "Rechts",
+      "batteryCase": "Case",
+      "batterySingle": "Akku",
+      "charging": "LÄDT",
+      "thisDevice": "Dieses Gerät",
+      "model": "Modell",
+      "base": "Modellcode",
+      "firmware": "Firmware",
+      "bluetooth": "Bluetooth",
+      "connection": "Verbindung",
+      "notAvailable": "—",
+      "ancTitle": "Geräuschunterdrückung",
+      "ancSubtitle": "Zwischen Stille, Transparenz und deiner Umgebung wechseln.",
+      "ancNote": "Die Auswahl wird direkt an die Kopfhörer gesendet.",
+      "spatialTitle": "Räumliches Audio",
+      "spatialSubtitle": "Klangbühne erweitern – oder ganz ausschalten.",
+      "spatialUnavailable": "Dieses Gerät meldet keine Unterstützung für räumliches Audio.",
+      "quickTitle": "Schnellzugriff",
+      "quickSubtitle": "Zusätzliche Funktionen für deinen Alltag.",
+      "lowLatency": "Niedrige Latenz",
+      "lowLatencyHint": "Weniger Verzögerung bei Spielen und Videos.",
+      "dual": "Doppelverbindung",
+      "dualHint": "Mit zwei Geräten gleichzeitig verbunden bleiben.",
+      "bassTitle": "Bass Enhance",
+      "bassSubtitle": "Mehr Tiefe – in klar abgestuften Stufen.",
+      "bassOff": "Aus",
+      "bassOn": "Aktiv",
+      "eqTitle": "Equalizer-Presets",
+      "eqSubtitle": "Die Klangcharaktere deines Modells.",
+      "customEqTitle": "Feinregelung",
+      "customEqSubtitle": "Drei Bänder, ±6 dB. Die Werte werden als Custom-EQ auf das Gerät geschrieben.",
+      "deviceTitle": "Doppelverbindung",
+      "deviceSubtitle": "Verbundene und gekoppelte Geräte verwalten.",
+      "dualListTitle": "BEKANNTE GERÄTE",
+      "dualListEmpty": "Keine Geräte gemeldet.",
+      "dualListRefresh": "Liste aktualisieren",
+      "infoTitle": "Geräteinformationen",
+      "infoSubtitle": "Was Windows und die Kopfhörer über sich verraten.",
+      "aboutTitle": "Über Nothing Hub",
+      "configPath": "Konfiguration",
+      "disclaimer": "Inoffizielles Community-Projekt. Nicht mit Nothing Technology Ltd. verbunden. „Nothing“, „CMF“ und „Nothing X“ sind Marken ihrer jeweiligen Inhaber.",
+      "noExtras": "Für dieses Gerät wurden keine weiteren Optionen gemeldet."
+    },
+    "buttons": {
+      "connect": "Verbinden",
+      "reconnect": "Neu verbinden",
+      "refresh": "Aktualisieren",
+      "applyEq": "Auf Kopfhörer anwenden",
+      "resetEq": "Zurücksetzen",
+      "bluetoothSettings": "Bluetooth-Einstellungen öffnen",
+      "openConfig": "Konfigurationsordner öffnen",
+      "openRepo": "GitHub öffnen",
+      "quit": "Beenden"
+    },
+    "tray": {
+      "tooltip": "Nothing Hub",
+      "open": "Öffnen",
+      "exit": "Beenden",
+      "balloonTitle": "Nothing Hub",
+      "balloonText": "Nothing Hub läuft weiter im Infobereich. Klicke auf das Symbol, um das Fenster zu öffnen."
+    }
+  },
+  "ancModes": [
+    { "value": 5, "label": "Aus" },
+    { "value": 7, "label": "Transparenz" },
+    { "value": 4, "label": "Adaptiv" },
+    { "value": 3, "label": "Niedrig" },
+    { "value": 2, "label": "Mittel" },
+    { "value": 1, "label": "Hoch" }
+  ],
+  "spatialModes": {
+    "labels": {
+      "off": "Aus",
+      "concert": "Konzert",
+      "theatre": "Theater",
+      "headTracked": "Head Tracking",
+      "fixed": "Fixiert",
+      "game": "Game"
+    },
+    "order": [ "off", "concert", "theatre", "headTracked", "fixed", "game" ]
+  },
+  "bassLevels": {
+    "stages3": [ "Sanft", "Ausgewogen", "Maximal" ],
+    "stages5": [ "Sanft", "Warm", "Ausgewogen", "Kräftig", "Maximal" ]
+  },
+  "eq": {
+    "bandLabels": [ "Bässe", "Mitten", "Höhen" ]
+  }
+}

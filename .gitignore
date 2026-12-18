@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.suo
+
+# Local tool caches
+.dotnet/
+.nuget/
+.tools/
+
+# OS
+Thumbs.db
+.DS_Store
