@@ -87,6 +87,10 @@ public partial class MainWindow : Window
     private async void RefreshDual_Click(object sender, RoutedEventArgs e) => await _viewModel.RefreshDualAsync();
     private void ResetEq_Click(object sender, RoutedEventArgs e) => _viewModel.ResetCustomEq();
     private async void ApplyEq_Click(object sender, RoutedEventArgs e) => await _viewModel.ApplyCustomEqAsync();
+    private async void CheckUpdates_Click(object sender, RoutedEventArgs e) => await _viewModel.CheckForUpdatesAsync();
+    private async void UpdatePrimary_Click(object sender, RoutedEventArgs e) => await _viewModel.RunPrimaryUpdateActionAsync();
+    private void DismissUpdate_Click(object sender, RoutedEventArgs e) => _viewModel.DismissUpdateBanner();
+    private void OpenRelease_Click(object sender, RoutedEventArgs e) => OpenExternal(_viewModel.UpdateReleaseUrl);
 
     private void BluetoothSettings_Click(object sender, RoutedEventArgs e) => OpenExternal(_config.Links.BluetoothSettings);
     private void OpenRepo_Click(object sender, RoutedEventArgs e) => OpenExternal(_config.Links.Repository);

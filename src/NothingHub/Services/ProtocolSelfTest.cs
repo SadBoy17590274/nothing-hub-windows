@@ -25,6 +25,7 @@ public static class ProtocolSelfTest
             TestSpatialAndCatalog();
             TestDualList();
             TestBassAndFirmware();
+            TestUpdateHelpers();
         }
         catch (Exception ex)
         {
@@ -118,6 +119,50 @@ public static class ProtocolSelfTest
         Check("Bass decoding for five-stage model", NothingProtocol.TryDecodeBass(new byte[] { 0, 4 }, new[] { 2, 4, 6, 8, 10 }, out var off)
             && !off.Enabled && off.Level == 2);
         Check("Firmware ASCII decoding", NothingProtocol.TryDecodeFirmware(System.Text.Encoding.UTF8.GetBytes("1.0.1.74\0"), out var fw) && fw == "1.0.1.74");
+    }
+
+    private static void TestUpdateHelpers()
+    {
+        Check("Update version parser accepts v-prefixed semantic tags",
+            UpdateService.TryParseVersion("v1.2.3", out var parsed) && parsed == new Version(1, 2, 3));
+        Check("Update version parser ignores pre-release/build suffix",
+            UpdateService.TryParseVersion("1.2.3-beta.1+build", out var suffixed) && suffixed == new Version(1, 2, 3));
+        Check("Updater version comparison",
+            UpdateService.IsNewerVersion("v1.2.0", new Version(1, 1, 0)) &&
+            !UpdateService.IsNewerVersion("v1.1.0", new Version(1, 1, 0)));
+
+        var assets = new List<UpdateAsset>
+        {
+            new("SHA256SUMS.txt", new Uri("https://example.invalid/SHA256SUMS.txt"), 100),
+            new("NothingHub-Setup-1.2.0-win-x64.exe", new Uri("https://example.invalid/NothingHub-Setup-1.2.0-win-x64.exe"), 1000),
+            new("other.exe", new Uri("https://example.invalid/other.exe"), 1000)
+        };
+        Check("Updater selects the Windows setup asset",
+            UpdateService.SelectInstallerAsset(assets)?.Name == "NothingHub-Setup-1.2.0-win-x64.exe");
+
+        var hash = new string('a', 64);
+        var checksums = UpdateService.ParseChecksums(
+            hash + "  NothingHub-Setup-1.2.0-win-x64.exe\r\n" +
+            hash.ToUpperInvariant() + "  SHA256SUMS.txt\nnot-a-valid-line\n");
+        Check("Updater parses SHA-256 checksum manifest",
+            checksums.Count == 2 && checksums["NothingHub-Setup-1.2.0-win-x64.exe"] == hash &&
+            checksums["SHA256SUMS.txt"] == hash);
+
+        var payload = new UpdateApplyPayload
+        {
+            InstallerPath = @"C:\Temp\NothingHub-Setup.exe",
+            InstallDirectory = @"C:\Program Files\NothingHub",
+            LogPath = @"C:\Temp\install.log",
+            Version = "1.2.0",
+            WaitForProcessId = 4242
+        };
+        var encoded = UpdateApplier.EncodePayload(payload);
+        Check("Updater helper payload round-trips",
+            UpdateApplier.TryDecodePayload(new[] { "NothingHub.exe", "--apply-update", encoded }, out var decoded) &&
+            decoded is not null && decoded.InstallerPath == payload.InstallerPath &&
+            decoded.InstallDirectory == payload.InstallDirectory && decoded.WaitForProcessId == 4242);
+        Check("Updater helper rejects invalid payload",
+            !UpdateApplier.TryDecodePayload(new[] { "NothingHub.exe", "--apply-update", "not-base64" }, out _));
     }
 
     private static void Check(string name, bool condition)

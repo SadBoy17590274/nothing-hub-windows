@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>NothingHub</RootNamespace>
     <AssemblyName>NothingHub</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

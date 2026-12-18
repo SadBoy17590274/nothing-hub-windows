@@ -3,13 +3,20 @@
   "app": {
     "name": "Nothing Hub",
     "windowTitle": "Nothing Hub — Windows",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "links": {
     "repository": "https://github.com/SadBoy17590274/nothing-hub-windows",
     "releases": "https://github.com/SadBoy17590274/nothing-hub-windows/releases/latest",
     "issues": "https://github.com/SadBoy17590274/nothing-hub-windows/issues",
     "bluetoothSettings": "ms-settings:bluetooth"
+  },
+  "updates": {
+    "enabled": true,
+    "checkOnStartup": true,
+    "checkDelaySeconds": 4,
+    "apiUrl": "https://api.github.com/repos/SadBoy17590274/nothing-hub-windows/releases/latest",
+    "releasesPage": "https://github.com/SadBoy17590274/nothing-hub-windows/releases/latest"
   },
   "theme": {
     "background": "#070707",
@@ -145,6 +152,34 @@
       "exit": "Beenden",
       "balloonTitle": "Nothing Hub",
       "balloonText": "Nothing Hub läuft weiter im Infobereich. Klicke auf das Symbol, um das Fenster zu öffnen."
+    },
+    "update": {
+      "title": "Updates",
+      "subtitle": "Nothing Hub prüft automatisch auf neue GitHub-Releases. Einstellungen und gekoppelte Geräte bleiben erhalten.",
+      "currentLabel": "Installiert",
+      "check": "Nach Updates suchen",
+      "download": "Update herunterladen",
+      "install": "Installieren & neu starten",
+      "working": "Wird geladen …",
+      "installing": "Wird installiert …",
+      "installingStatus": "Update wird installiert und Nothing Hub neu gestartet …",
+      "idle": "Automatische Update-Prüfung ist aktiv.",
+      "disabled": "Die Update-Prüfung ist in der Konfiguration deaktiviert.",
+      "checking": "Suche nach Updates …",
+      "upToDate": "Nothing Hub v{0} ist aktuell.",
+      "available": "Update v{0} verfügbar (installiert: v{1}).",
+      "availableBanner": "Update v{0} verfügbar",
+      "bannerHint": "Neue Version v{0} – deine Einstellungen und gekoppelten Geräte bleiben erhalten.",
+      "downloading": "Update wird heruntergeladen … {0} %",
+      "downloadingBanner": "Update wird heruntergeladen …",
+      "verifying": "Download wird geprüft …",
+      "ready": "Update v{0} ist bereit zur Installation.",
+      "readyBanner": "Update v{0} bereit",
+      "readyHint": "Jetzt installieren – Nothing Hub wird danach automatisch neu gestartet.",
+      "error": "Update-Prüfung nicht möglich: {0}",
+      "failed": "Update fehlgeschlagen: {0}",
+      "later": "Später",
+      "openRelease": "Release-Seite öffnen"
     }
   },
   "ancModes": [

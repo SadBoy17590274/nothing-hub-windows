@@ -149,6 +149,35 @@
                                    TextTrimming="CharacterEllipsis" />
                         <TextBlock Text="{Binding PageSubtitle}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}"
                                    Margin="0,6,0,0" TextWrapping="Wrap" />
+                        <Border Visibility="{Binding UpdateBannerVisible, Converter={StaticResource BoolToVis}}"
+                                Background="{DynamicResource SurfaceRaisedBrush}" BorderBrush="{DynamicResource StrokeStrongBrush}"
+                                BorderThickness="1" CornerRadius="16" Padding="14,11" Margin="0,14,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="30" Height="30" CornerRadius="15" Background="{DynamicResource AccentBrush}"
+                                        VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Text="↑" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,14,0">
+                                    <TextBlock Text="{Binding UpdateBannerTitle}" FontSize="13.5" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding UpdateBannerSubtitle}" FontSize="11.5"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Style="{StaticResource GhostButtonStyle}" Content="{Binding Texts.Update.Later}"
+                                            Click="DismissUpdate_Click" Margin="0,0,8,0"
+                                            Visibility="{Binding UpdateBannerDismissVisible, Converter={StaticResource BoolToVis}}" />
+                                    <Button Style="{StaticResource PrimaryButtonStyle}" Content="{Binding UpdatePrimaryButtonText}"
+                                            Click="UpdatePrimary_Click" IsEnabled="{Binding CanRunUpdatePrimary}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
                     </StackPanel>
 
                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
@@ -325,6 +354,7 @@
                                         </StackPanel>
                                     </Border>
                                 </Grid>
+
                             </StackPanel>
 
                             <!-- ================================ SOUND ================================ -->
@@ -444,6 +474,60 @@
 
                             <!-- ================================ DEVICE ================================ -->
                             <StackPanel Visibility="{Binding IsDevicePage, Converter={StaticResource BoolToVis}}" Margin="0,0,0,10">
+                                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                                    <StackPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Text="{Binding Texts.Update.Title}" Style="{StaticResource SectionTitleStyle}" />
+                                                <TextBlock Text="{Binding Texts.Update.Subtitle}" Style="{StaticResource SectionSubtitleStyle}"
+                                                           Margin="0,3,0,0" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                                <Button Style="{StaticResource GhostButtonStyle}" Content="{Binding Texts.Update.Check}"
+                                                        Click="CheckUpdates_Click" IsEnabled="{Binding CanCheckForUpdates}"
+                                                        Margin="0,0,8,0" />
+                                                <Button Style="{StaticResource PrimaryButtonStyle}" Content="{Binding UpdatePrimaryButtonText}"
+                                                        Click="UpdatePrimary_Click" IsEnabled="{Binding CanRunUpdatePrimary}"
+                                                        Visibility="{Binding UpdateActionVisible, Converter={StaticResource BoolToVis}}" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid Margin="0,16,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding Texts.Update.CurrentLabel}"
+                                                       Style="{StaticResource CaptionStyle}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding AppVersionText}" FontFamily="Cascadia Mono, Consolas"
+                                                       FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       Margin="8,0,0,0" VerticalAlignment="Center" />
+                                            <Button Grid.Column="2" Style="{StaticResource GhostButtonStyle}"
+                                                    Content="{Binding Texts.Update.OpenRelease}" Click="OpenRelease_Click"
+                                                    Visibility="{Binding UpdateReleaseLinkVisible, Converter={StaticResource BoolToVis}}" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding UpdateStatusText}" Style="{StaticResource SectionSubtitleStyle}"
+                                                   FontSize="12" Foreground="{Binding UpdateStatusBrush}" Margin="0,8,0,0" />
+                                        <Grid Visibility="{Binding UpdateProgressVisible, Converter={StaticResource BoolToVis}}"
+                                              Margin="0,11,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <ProgressBar Grid.Column="0" Style="{StaticResource UpdateProgressBarStyle}"
+                                                         Minimum="0" Maximum="100"
+                                                         Value="{Binding UpdateProgressPercent, Mode=OneWay}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding UpdateProgressText}"
+                                                       FontFamily="Cascadia Mono, Consolas" FontSize="11"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       Margin="12,0,0,0" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="1*" />
@@ -570,6 +654,7 @@
                                         </StackPanel>
                                     </Border>
                                 </Grid>
+
                             </StackPanel>
                         </Grid>
                     </ScrollViewer>

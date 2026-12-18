@@ -18,7 +18,7 @@ public sealed record SpatialOption(string Key, string Label, byte Mode, byte Hea
 public sealed record BatteryItemView(string Label, string ValueText, string DetailText);
 public sealed record DualDeviceView(string Name, string StatusText, bool Connected, bool IsSelf);
 
-public sealed class MainViewModel : ObservableObject
+public sealed partial class MainViewModel : ObservableObject
 {
     private readonly IDeviceLink _link;
     private readonly AppConfig _config;
@@ -48,6 +48,7 @@ public sealed class MainViewModel : ObservableObject
     {
         _link = link;
         _config = config;
+        InitializeUpdates(config);
         _isDemo = isDemo;
         _dispatcher = Application.Current.Dispatcher;
         ConfigPath = configPath;
@@ -64,8 +65,8 @@ public sealed class MainViewModel : ObservableObject
     public AppConfig Config => _config;
     public TextsConfig Texts => _config.Texts;
     public string WindowTitle => _config.App.WindowTitle;
-    public string AppVersion => _config.App.Version;
-    public string AppVersionText => $"v{_config.App.Version}";
+    public string AppVersion => UpdateService.RuntimeVersionText;
+    public string AppVersionText => $"v{UpdateService.RuntimeVersionText}";
     public string ConfigPath { get; }
     public bool HasConfigWarning => !string.IsNullOrWhiteSpace(_configWarning);
     public string ConfigWarning => _configWarning;
@@ -241,10 +242,12 @@ public sealed class MainViewModel : ObservableObject
     {
         try { await _link.StartAsync(); }
         catch (Exception ex) { _actionStatus = FormatSafe(_config.Texts.Status.ActionFailed, ex.Message); OnPropertyChanged(nameof(ActionStatus)); }
+        StartUpdateCheckIfEnabled();
     }
 
     public async Task StopAsync()
     {
+        StopUpdates();
         _link.Changed -= HandleLinkChanged;
         try { await _link.StopAsync(); } catch { }
     }

@@ -16,6 +16,7 @@ public sealed class AppConfig
     public int SchemaVersion { get; set; } = 1;
     public AppInfo App { get; set; } = new();
     public LinksConfig Links { get; set; } = new();
+    public UpdatesConfig Updates { get; set; } = new();
     public ThemeConfig Theme { get; set; } = new();
     public BehaviorConfig Behavior { get; set; } = new();
     public TextsConfig Texts { get; set; } = new();
@@ -38,6 +39,15 @@ public sealed class LinksConfig
     public string Releases { get; set; } = "";
     public string Issues { get; set; } = "";
     public string BluetoothSettings { get; set; } = "ms-settings:bluetooth";
+}
+
+public sealed class UpdatesConfig
+{
+    public bool Enabled { get; set; } = true;
+    public bool CheckOnStartup { get; set; } = true;
+    public int CheckDelaySeconds { get; set; } = 4;
+    public string ApiUrl { get; set; } = "";
+    public string ReleasesPage { get; set; } = "";
 }
 
 public sealed class ThemeConfig
@@ -83,6 +93,7 @@ public sealed class TextsConfig
     public LabelTexts Labels { get; set; } = new();
     public ButtonTexts Buttons { get; set; } = new();
     public TrayTexts Tray { get; set; } = new();
+    public UpdateTexts Update { get; set; } = new();
 }
 
 public sealed class NavTexts
@@ -193,6 +204,36 @@ public sealed class TrayTexts
     public string Exit { get; set; } = "Beenden";
     public string BalloonTitle { get; set; } = "Nothing Hub";
     public string BalloonText { get; set; } = "";
+}
+
+public sealed class UpdateTexts
+{
+    public string Title { get; set; } = "Updates";
+    public string Subtitle { get; set; } = "";
+    public string CurrentLabel { get; set; } = "Installiert";
+    public string Check { get; set; } = "Nach Updates suchen";
+    public string Download { get; set; } = "Update herunterladen";
+    public string Install { get; set; } = "Installieren & neu starten";
+    public string Working { get; set; } = "Wird geladen …";
+    public string Installing { get; set; } = "Wird installiert …";
+    public string InstallingStatus { get; set; } = "";
+    public string Idle { get; set; } = "Automatische Update-Prüfung ist aktiv.";
+    public string Disabled { get; set; } = "Update-Prüfung deaktiviert.";
+    public string Checking { get; set; } = "Suche nach Updates …";
+    public string UpToDate { get; set; } = "Nothing Hub v{0} ist aktuell.";
+    public string Available { get; set; } = "Update v{0} verfügbar (installiert: v{1}).";
+    public string AvailableBanner { get; set; } = "Update v{0} verfügbar";
+    public string BannerHint { get; set; } = "Neue Version v{0}.";
+    public string Downloading { get; set; } = "Update wird heruntergeladen … {0} %";
+    public string DownloadingBanner { get; set; } = "Update wird heruntergeladen …";
+    public string Verifying { get; set; } = "Download wird geprüft …";
+    public string Ready { get; set; } = "Update v{0} ist bereit zur Installation.";
+    public string ReadyBanner { get; set; } = "Update v{0} bereit";
+    public string ReadyHint { get; set; } = "";
+    public string Error { get; set; } = "Update-Prüfung nicht möglich: {0}";
+    public string Failed { get; set; } = "Update fehlgeschlagen: {0}";
+    public string Later { get; set; } = "Später";
+    public string OpenRelease { get; set; } = "Release-Seite öffnen";
 }
 
 public sealed class AncModeConfig
@@ -331,6 +372,7 @@ public static class AppConfigLoader
         b.PollIntervalSeconds = Math.Clamp(b.PollIntervalSeconds, 5, 120);
         b.ReconnectDelaySeconds = Math.Clamp(b.ReconnectDelaySeconds, 1, 60);
         b.ConnectTimeoutSeconds = Math.Clamp(b.ConnectTimeoutSeconds, 2, 30);
+        config.Updates.CheckDelaySeconds = Math.Clamp(config.Updates.CheckDelaySeconds, 0, 60);
         if (b.CustomEqDefaults.Length != 3)
             b.CustomEqDefaults = new[] { 0.0, 0.0, 0.0 };
         b.CustomEqDefaults = Array.ConvertAll(b.CustomEqDefaults, v => Math.Clamp(v, -6, 6));

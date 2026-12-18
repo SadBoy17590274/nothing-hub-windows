@@ -2,6 +2,7 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -27,6 +28,16 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        if (UpdateApplier.IsHelperArgument(e.Args))
+        {
+            if (!UpdateApplier.TryDecodePayload(e.Args, out var payload) || payload is null)
+            {
+                Shutdown(2);
+                return;
+            }
+            _ = RunUpdateHelperAsync(payload);
+            return;
+        }
         if (e.Args.Any(a => a.Equals("--self-test", StringComparison.OrdinalIgnoreCase)))
         {
             var ok = ProtocolSelfTest.Run();
@@ -37,6 +48,16 @@ public partial class App : Application
         var result = AppConfigLoader.Load();
         _config = result.Config;
         AppConfigLoader.ApplyResources(_config, Resources);
+
+        var updateSelfTestIndex = Array.FindIndex(e.Args, a => a.Equals("--update-selftest", StringComparison.OrdinalIgnoreCase));
+        if (updateSelfTestIndex >= 0)
+        {
+            var outputDirectory = updateSelfTestIndex + 1 < e.Args.Length
+                ? e.Args[updateSelfTestIndex + 1]
+                : Path.Combine(Environment.CurrentDirectory, "update-selftest");
+            _ = RunUpdateSelfTestAsync(outputDirectory, _config);
+            return;
+        }
 
         var previewIndex = Array.FindIndex(e.Args, a => a.Equals("--render-preview", StringComparison.OrdinalIgnoreCase));
         if (previewIndex >= 0)
@@ -86,11 +107,66 @@ public partial class App : Application
         _ = _viewModel.StartAsync();
     }
 
+    private async Task RunUpdateHelperAsync(UpdateApplyPayload payload)
+    {
+        var ok = await UpdateApplier.ApplyAsync(payload);
+        Shutdown(ok ? 0 : 1);
+    }
+
+    private async Task RunUpdateSelfTestAsync(string outputDirectory, AppConfig config)
+    {
+        var exitCode = 1;
+        try
+        {
+            Directory.CreateDirectory(outputDirectory);
+            using var service = new UpdateService(config, new Version(1, 0, 0));
+            var check = await service.CheckForUpdatesAsync(CancellationToken.None);
+            Console.WriteLine($"Update self-test: {check.Kind} {(check.Release is null ? check.Error : "v" + check.Release.DisplayVersion)}");
+            if (check.Kind != UpdateCheckResultKind.UpdateAvailable || check.Release is null)
+            {
+                File.WriteAllText(Path.Combine(outputDirectory, "update-selftest.txt"),
+                    $"check={check.Kind}; error={check.Error}");
+                exitCode = check.Kind == UpdateCheckResultKind.UpToDate ? 2 : 1;
+            }
+            else
+            {
+                var prepared = await service.DownloadUpdateAsync(check.Release, null, CancellationToken.None);
+                var summary = new
+                {
+                    result = "ok",
+                    version = check.Release.DisplayVersion,
+                    installer = prepared.InstallerPath,
+                    sha256 = prepared.Sha256,
+                    size = new FileInfo(prepared.InstallerPath).Length
+                };
+                var json = JsonSerializer.Serialize(summary, new JsonSerializerOptions { WriteIndented = true });
+                File.WriteAllText(Path.Combine(outputDirectory, "update-selftest.json"), json);
+                Console.WriteLine(json);
+                exitCode = 0;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine(ex);
+            try
+            {
+                Directory.CreateDirectory(outputDirectory);
+                File.WriteAllText(Path.Combine(outputDirectory, "update-selftest-error.txt"), ex.ToString());
+            }
+            catch { }
+        }
+        Shutdown(exitCode);
+    }
+
     private static void RenderPreviews(string[] args, AppConfig config, int previewIndex)
     {
         var outputDirectory = previewIndex + 1 < args.Length ? args[previewIndex + 1] : Path.Combine(Environment.CurrentDirectory, "preview");
         Directory.CreateDirectory(outputDirectory);
-        var viewModel = new MainViewModel(new DemoLink(config), config, true, Path.Combine(outputDirectory, "config.json"), null);
+        var offline = args.Any(a => a.Equals("--offline", StringComparison.OrdinalIgnoreCase));
+        var showUpdate = args.Any(a => a.Equals("--with-update", StringComparison.OrdinalIgnoreCase));
+        IDeviceLink link = offline ? new OfflinePreviewLink(config) : new DemoLink(config);
+        var viewModel = new MainViewModel(link, config, !offline, Path.Combine(outputDirectory, "config.json"), null);
+        if (showUpdate) viewModel.PreviewUpdateAvailable("1.2.0");
         var window = new MainWindow(viewModel, config);
         if (window.Content is not FrameworkElement root) throw new InvalidOperationException("Das Fenster besitzt kein Wurzelelement.");
         var width = config.Behavior.WindowWidth;
@@ -107,7 +183,8 @@ public partial class App : Application
             bitmap.Render(root);
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(bitmap));
-            var file = Path.Combine(outputDirectory, name + ".png");
+            var suffix = (offline ? "-offline" : "") + (showUpdate ? "-update" : "");
+            var file = Path.Combine(outputDirectory, name + suffix + ".png");
             using var stream = File.Create(file);
             encoder.Save(stream);
             Console.WriteLine("Preview: " + file);
